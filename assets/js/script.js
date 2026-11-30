@@ -33,29 +33,79 @@
     if (!e.target.closest(".nav")) closeMenu();
   });
 
-  /* ---------- Back to top ---------- */
-  // Plain "#home" anchors are unreliable on mobile browsers (the hash may
-  // already match, and smooth anchor scrolling can be ignored), so scroll
-  // to the top explicitly.
+  /* ---------- In-page scrolling (back to top + nav links) ---------- */
+  // Native smooth scrolling and "#hash" jumps are unreliable on many mobile
+  // browsers (the animation can be cancelled midway, or a hash that already
+  // matches does nothing). So every in-page link uses one manual animation.
   var reduceMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rafId = 0;
 
-  document.querySelectorAll("[data-top]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      e.preventDefault();
-      closeMenu();
-      try {
-        window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? "auto" : "smooth" });
-      } catch (err) {
-        window.scrollTo(0, 0);
-      }
-    });
+  function cancelScroll() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function scrollToY(targetY) {
+    cancelScroll();
+    var maxY = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    targetY = Math.min(Math.max(0, targetY), maxY);
+
+    var startY = window.pageYOffset;
+    var dist = targetY - startY;
+
+    if (reduceMotion || Math.abs(dist) < 2) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
+    var duration = Math.min(900, Math.max(350, Math.abs(dist) * 0.35));
+    var t0 = null;
+
+    function ease(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function step(now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min(1, (now - t0) / duration);
+      window.scrollTo(0, startY + dist * ease(p));
+      rafId = p < 1 ? requestAnimationFrame(step) : 0;
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  // Let the user take over: any manual scroll input stops the animation.
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, cancelScroll, { passive: true });
+  });
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+
+    var hash = a.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+
+    var target = hash === "#home" ? null : document.querySelector(hash);
+    if (hash !== "#home" && !target) return;
+
+    e.preventDefault();
+    closeMenu();
+    scrollToY(
+      target ? target.getBoundingClientRect().top + window.pageYOffset : 0,
+    );
   });
 
   /* ---------- Scroll spy ---------- */
   var spyLinks = Array.prototype.slice.call(
-    document.querySelectorAll("[data-spy]")
+    document.querySelectorAll("[data-spy]"),
   );
   var sections = spyLinks
     .map(function (a) {
@@ -71,13 +121,13 @@
             spyLinks.forEach(function (a) {
               a.classList.toggle(
                 "active",
-                a.getAttribute("href") === "#" + entry.target.id
+                a.getAttribute("href") === "#" + entry.target.id,
               );
             });
           }
         });
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-45% 0px -50% 0px" },
     );
     sections.forEach(function (s) {
       spy.observe(s);
@@ -97,7 +147,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.12 },
     );
 
     items.forEach(function (el, i) {
