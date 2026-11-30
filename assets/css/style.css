@@ -47,10 +47,8 @@ body {
   color: var(--text);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  transition:
-    background 0.3s,
-    color 0.3s;
+  overflow-x: clip; /* avoids the scroll-container quirks of overflow-x: hidden on mobile */
+  transition: background 0.3s, color 0.3s;
 }
 img {
   max-width: 100%;
@@ -163,9 +161,7 @@ ion-icon {
   font-weight: 500;
   color: var(--muted);
   border-radius: 999px;
-  transition:
-    color 0.2s,
-    background 0.2s;
+  transition: color 0.2s, background 0.2s;
 }
 .nav-links a:hover {
   color: var(--text);
@@ -189,9 +185,7 @@ ion-icon {
   border: 1px solid var(--border);
   border-radius: 50%;
   cursor: pointer;
-  transition:
-    transform 0.2s,
-    background 0.2s;
+  transition: transform 0.2s, background 0.2s;
 }
 .icon-btn:hover {
   transform: translateY(-2px);
@@ -280,10 +274,7 @@ ion-icon {
   font-size: 0.92rem;
   border-radius: 999px;
   border: 1px solid transparent;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    background 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 .btn:hover {
   transform: translateY(-3px);
@@ -315,10 +306,7 @@ ion-icon {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  transition:
-    color 0.2s,
-    transform 0.2s,
-    border-color 0.2s;
+  transition: color 0.2s, transform 0.2s, border-color 0.2s;
 }
 .socials a:hover {
   color: var(--text);
@@ -366,7 +354,6 @@ ion-icon {
   background: var(--nav-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
-  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
   animation: float 5s ease-in-out infinite;
@@ -451,12 +438,8 @@ ion-icon {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  transition:
-    transform 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .card:hover {
   transform: translateY(-4px);
@@ -532,9 +515,7 @@ ion-icon {
   border: 1px solid var(--border);
   border-radius: 16px;
   opacity: 0.85;
-  transition:
-    transform 0.25s,
-    opacity 0.25s;
+  transition: transform 0.25s, opacity 0.25s;
 }
 .clients-list li a:hover {
   opacity: 1;
@@ -566,9 +547,7 @@ ion-icon {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition:
-    transform 0.3s,
-    border-color 0.3s;
+  transition: transform 0.3s, border-color 0.3s;
 }
 .t-item:hover {
   transform: translateX(6px);
@@ -683,10 +662,7 @@ ion-icon {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition:
-    transform 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .project a:hover {
   transform: translateY(-6px);
@@ -714,11 +690,7 @@ ion-icon {
   place-items: center;
   font-size: 2rem;
   color: #fff;
-  background: linear-gradient(
-    135deg,
-    rgba(79, 93, 240, 0.7),
-    rgba(8, 145, 178, 0.7)
-  );
+  background: linear-gradient(135deg, rgba(79, 93, 240, 0.7), rgba(8, 145, 178, 0.7));
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -790,9 +762,7 @@ ion-icon {
 .reveal {
   opacity: 0;
   transform: translateY(26px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 .reveal.in {
   opacity: 1;
@@ -830,7 +800,6 @@ ion-icon {
     background: var(--nav-bg);
     border: 1px solid var(--border);
     border-radius: 24px;
-    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     box-shadow: var(--shadow);
     opacity: 0;
