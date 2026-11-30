@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="./style.css" />
     <script>
       // Apply saved theme before paint to avoid flash
       try {
@@ -36,7 +36,7 @@
     <!-- NAVBAR -->
     <header class="nav-wrap">
       <nav class="nav" aria-label="Main navigation">
-        <a href="#home" class="brand">BFJ<span>.</span></a>
+        <a href="#home" class="brand" data-top>BFJ<span>.</span></a>
 
         <ul class="nav-links" id="nav-links">
           <li><a href="#about" data-spy>About</a></li>
@@ -69,7 +69,9 @@
       <section class="hero container" id="home">
         <div class="hero-text reveal">
           <span class="badge"><i class="dot"></i> Open to opportunities</span>
-          <h1>Hi, I'm <span class="grad">Bintang Fajar Julio</span></h1>
+          <h1>
+            Hi, I'm <span class="grad">Bintang Fajar Julio</span>
+          </h1>
           <p class="role">IT Developer</p>
           <p class="lead">
             Informatics Engineering graduate with professional experience on IT
@@ -145,9 +147,9 @@
             <p>
               Informatics Engineering graduate with professional experience on
               IT development across industries such as sales, finance,
-              healthcare, and education. Skilled in JavaScript, Go, PHP, Python,
-              C#, and frameworks including Laravel, CodeIgniter, ASP.NET, Flask,
-              and Nuxt.js.
+              healthcare, and education. Skilled in JavaScript, Go, PHP,
+              Python, C#, and frameworks including Laravel, CodeIgniter,
+              ASP.NET, Flask, and Nuxt.js.
             </p>
             <div class="chips">
               <span>JavaScript</span><span>Go</span><span>PHP</span
@@ -183,46 +185,27 @@
           <h3 class="mini-title">Experienced at</h3>
           <ul class="clients-list">
             <li>
-              <a
-                href="https://www.astra.co.id/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <a href="https://www.astra.co.id/" target="_blank" rel="noopener noreferrer"
                 ><img src="./assets/images/ai.png" alt="Astra International"
               /></a>
             </li>
             <li>
-              <a
-                href="https://pertamedika.co.id/"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><img
-                  src="./assets/images/ihc.png"
-                  alt="Pertamina Bina Medika IHC"
+              <a href="https://pertamedika.co.id/" target="_blank" rel="noopener noreferrer"
+                ><img src="./assets/images/ihc.png" alt="Pertamina Bina Medika IHC"
               /></a>
             </li>
             <li>
-              <a
-                href="https://new.dapenastra.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><img
-                  src="./assets/images/logo-dpa.png"
-                  alt="Dana Pensiun Astra"
+              <a href="https://new.dapenastra.com/" target="_blank" rel="noopener noreferrer"
+                ><img src="./assets/images/logo-dpa.png" alt="Dana Pensiun Astra"
               /></a>
             </li>
             <li>
-              <a
-                href="https://nusatekno.co.id/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <a href="https://nusatekno.co.id/" target="_blank" rel="noopener noreferrer"
                 ><img src="./assets/images/ntg.png" alt="Nusa Tekno Global"
               /></a>
             </li>
             <li>
-              <a
-                href="https://timedooracademy.com/id/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <a href="https://timedooracademy.com/id/" target="_blank" rel="noopener noreferrer"
                 ><img src="./assets/images/td.svg" alt="Timedoor Academy"
               /></a>
             </li>
@@ -303,9 +286,7 @@
 
         <div class="grid-2">
           <article class="card edu reveal">
-            <div class="edu-icon">
-              <ion-icon name="school-outline"></ion-icon>
-            </div>
+            <div class="edu-icon"><ion-icon name="school-outline"></ion-icon></div>
             <span class="t-date">2020 – 2024</span>
             <h3>Bachelor of Applied Science in Informatics Engineering</h3>
             <p class="t-company">Politeknik Negeri Jakarta</p>
@@ -320,23 +301,18 @@
               href="https://repository.pnj.ac.id/id/eprint/18504/"
               target="_blank"
               rel="noopener noreferrer"
-              >Read thesis
-              <ion-icon name="arrow-up-outline" class="rot"></ion-icon
+              >Read thesis <ion-icon name="arrow-up-outline" class="rot"></ion-icon
             ></a>
           </article>
 
           <article class="card edu reveal">
-            <div class="edu-icon">
-              <ion-icon name="sparkles-outline"></ion-icon>
-            </div>
+            <div class="edu-icon"><ion-icon name="sparkles-outline"></ion-icon></div>
             <span class="t-date">August 2022 – December 2022</span>
             <h3>AI Research Mentee</h3>
             <p class="t-company">
               Independent Study (MSIB), PT Bisa Artificial Indonesia
             </p>
-            <p>
-              Explored deep learning as an advanced AI research methodology.
-            </p>
+            <p>Explored deep learning as an advanced AI research methodology.</p>
           </article>
         </div>
       </section>
@@ -385,20 +361,10 @@
 
         <ul class="projects">
           <li class="project reveal">
-            <a
-              href="https://siami.poltekkesjakarta3.ac.id"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://siami.poltekkesjakarta3.ac.id" target="_blank" rel="noopener noreferrer">
               <figure>
-                <img
-                  src="./assets/images/porto8.png"
-                  alt="Sistem Audit Mutu Internal"
-                  loading="lazy"
-                />
-                <span class="overlay"
-                  ><ion-icon name="open-outline"></ion-icon
-                ></span>
+                <img src="./assets/images/porto8.png" alt="Sistem Audit Mutu Internal" loading="lazy" />
+                <span class="overlay"><ion-icon name="open-outline"></ion-icon></span>
               </figure>
               <div class="p-body">
                 <h3>Sistem Audit Mutu Internal</h3>
@@ -411,20 +377,10 @@
           </li>
 
           <li class="project reveal">
-            <a
-              href="https://bintangfjulio-skripsi-jtik-pnj.hf.space/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://bintangfjulio-skripsi-jtik-pnj.hf.space/" target="_blank" rel="noopener noreferrer">
               <figure>
-                <img
-                  src="./assets/images/porto1.png"
-                  alt="Smart Skripsi JTIK"
-                  loading="lazy"
-                />
-                <span class="overlay"
-                  ><ion-icon name="open-outline"></ion-icon
-                ></span>
+                <img src="./assets/images/porto1.png" alt="Smart Skripsi JTIK" loading="lazy" />
+                <span class="overlay"><ion-icon name="open-outline"></ion-icon></span>
               </figure>
               <div class="p-body">
                 <h3>Smart Skripsi JTIK</h3>
@@ -437,20 +393,10 @@
           </li>
 
           <li class="project reveal">
-            <a
-              href="https://bintangfjulio-temanesia.hf.space/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://bintangfjulio-temanesia.hf.space/" target="_blank" rel="noopener noreferrer">
               <figure>
-                <img
-                  src="./assets/images/porto2.png"
-                  alt="TeMaNesia"
-                  loading="lazy"
-                />
-                <span class="overlay"
-                  ><ion-icon name="open-outline"></ion-icon
-                ></span>
+                <img src="./assets/images/porto2.png" alt="TeMaNesia" loading="lazy" />
+                <span class="overlay"><ion-icon name="open-outline"></ion-icon></span>
               </figure>
               <div class="p-body">
                 <h3>TeMaNesia</h3>
@@ -463,20 +409,10 @@
           </li>
 
           <li class="project reveal">
-            <a
-              href="https://bintangfjulio-grid-stability-classifier.hf.space/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://bintangfjulio-grid-stability-classifier.hf.space/" target="_blank" rel="noopener noreferrer">
               <figure>
-                <img
-                  src="./assets/images/porto3.png"
-                  alt="Electrical Grid Stability Classifier"
-                  loading="lazy"
-                />
-                <span class="overlay"
-                  ><ion-icon name="open-outline"></ion-icon
-                ></span>
+                <img src="./assets/images/porto3.png" alt="Electrical Grid Stability Classifier" loading="lazy" />
+                <span class="overlay"><ion-icon name="open-outline"></ion-icon></span>
               </figure>
               <div class="p-body">
                 <h3>Electrical Grid Stability Classifier</h3>
@@ -489,20 +425,10 @@
           </li>
 
           <li class="project reveal">
-            <a
-              href="https://ki.ui.ac.id"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://ki.ui.ac.id" target="_blank" rel="noopener noreferrer">
               <figure>
-                <img
-                  src="./assets/images/porto4.png"
-                  alt="Kekayaan Intelektual UI"
-                  loading="lazy"
-                />
-                <span class="overlay"
-                  ><ion-icon name="open-outline"></ion-icon
-                ></span>
+                <img src="./assets/images/porto4.png" alt="Kekayaan Intelektual UI" loading="lazy" />
+                <span class="overlay"><ion-icon name="open-outline"></ion-icon></span>
               </figure>
               <div class="p-body">
                 <h3>Kekayaan Intelektual UI</h3>
@@ -515,20 +441,10 @@
           </li>
 
           <li class="project reveal">
-            <a
-              href="https://ovis.ui.ac.id"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://ovis.ui.ac.id" target="_blank" rel="noopener noreferrer">
               <figure>
-                <img
-                  src="./assets/images/porto7.png"
-                  alt="Open Video UI"
-                  loading="lazy"
-                />
-                <span class="overlay"
-                  ><ion-icon name="open-outline"></ion-icon
-                ></span>
+                <img src="./assets/images/porto7.png" alt="Open Video UI" loading="lazy" />
+                <span class="overlay"><ion-icon name="open-outline"></ion-icon></span>
               </figure>
               <div class="p-body">
                 <h3>Open Video UI</h3>
@@ -541,20 +457,10 @@
           </li>
 
           <li class="project reveal">
-            <a
-              href="https://bmis.bpb.co.id/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://bmis.bpb.co.id/" target="_blank" rel="noopener noreferrer">
               <figure>
-                <img
-                  src="./assets/images/9porto.png"
-                  alt="BMIS Binayasa"
-                  loading="lazy"
-                />
-                <span class="overlay"
-                  ><ion-icon name="open-outline"></ion-icon
-                ></span>
+                <img src="./assets/images/9porto.png" alt="BMIS Binayasa" loading="lazy" />
+                <span class="overlay"><ion-icon name="open-outline"></ion-icon></span>
               </figure>
               <div class="p-body">
                 <h3>BMIS Binayasa</h3>
@@ -573,22 +479,12 @@
         </div>
 
         <div class="grid-4 contact-grid">
-          <a
-            class="card contact reveal"
-            href="https://linkedin.com/in/bintangfajarjulio"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="card contact reveal" href="https://linkedin.com/in/bintangfajarjulio" target="_blank" rel="noopener noreferrer">
             <ion-icon name="logo-linkedin"></ion-icon>
             <p class="mini-title">LinkedIn</p>
             <span>linkedin.com/in/bintangfajarjulio</span>
           </a>
-          <a
-            class="card contact reveal"
-            href="https://github.com/bintangfjulio"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="card contact reveal" href="https://github.com/bintangfjulio" target="_blank" rel="noopener noreferrer">
             <ion-icon name="logo-github"></ion-icon>
             <p class="mini-title">GitHub</p>
             <span>github.com/bintangfjulio</span>
@@ -609,19 +505,13 @@
 
     <footer class="footer container">
       <p>© <span id="year"></span> Bintang Fajar Julio. All rights reserved.</p>
-      <a href="#home" class="to-top" aria-label="Back to top"
+      <a href="#home" class="to-top" aria-label="Back to top" data-top
         ><ion-icon name="arrow-up-outline"></ion-icon
       ></a>
     </footer>
 
-    <script src="assets/js/script.js"></script>
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-    ></script>
+    <script src="./script.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
   </body>
 </html>
