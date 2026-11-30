@@ -33,9 +33,29 @@
     if (!e.target.closest(".nav")) closeMenu();
   });
 
+  /* ---------- Back to top ---------- */
+  // Plain "#home" anchors are unreliable on mobile browsers (the hash may
+  // already match, and smooth anchor scrolling can be ignored), so scroll
+  // to the top explicitly.
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll("[data-top]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeMenu();
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      } catch (err) {
+        window.scrollTo(0, 0);
+      }
+    });
+  });
+
   /* ---------- Scroll spy ---------- */
   var spyLinks = Array.prototype.slice.call(
-    document.querySelectorAll("[data-spy]"),
+    document.querySelectorAll("[data-spy]")
   );
   var sections = spyLinks
     .map(function (a) {
@@ -51,13 +71,13 @@
             spyLinks.forEach(function (a) {
               a.classList.toggle(
                 "active",
-                a.getAttribute("href") === "#" + entry.target.id,
+                a.getAttribute("href") === "#" + entry.target.id
               );
             });
           }
         });
       },
-      { rootMargin: "-45% 0px -50% 0px" },
+      { rootMargin: "-45% 0px -50% 0px" }
     );
     sections.forEach(function (s) {
       spy.observe(s);
@@ -77,7 +97,7 @@
           }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.12 }
     );
 
     items.forEach(function (el, i) {
